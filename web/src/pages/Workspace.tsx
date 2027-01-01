@@ -19,9 +19,8 @@ const TABS = [['', 'Overview'], ['sessions', 'Sessions'], ['findings', 'Findings
 function StudyRoutes() {
   const { studyId } = useParams();
   const { data, error, reload } = useWorkspace(studyId);
-  const engine = useEngine();
   if (error) return <div className="space-y-4"><Note tone="bad">{error.status === 404 ? 'This study does not exist in this browser. It may have been created somewhere else or deleted.' : error.message}</Note><Link className="underline" to="/app">All studies</Link></div>;
-  if (!data) return engine.status === 'ready' ? <Loading /> : null;
+  if (!data) return <Loading />;
   const p = { ws: data, reload };
   return (
     <>
@@ -62,6 +61,7 @@ export default function Workspace() {
     } catch (e) { setError(e as ApiError); }
   };
   useEffect(() => { void load(); }, [current]);
+  const waiting = !error && engine.status === 'ready' ? <Loading /> : null;
   if (error?.status === 401) return <Key onDone={load} />;
   return (
     <div className="lg:grid lg:min-h-dvh lg:grid-cols-[220px_minmax(0,1fr)]">
@@ -81,9 +81,9 @@ export default function Workspace() {
         {engine.status !== 'ready' && <div className="mb-6"><EngineStatus /></div>}
         {error && <Note tone="bad">{error.message}</Note>}
         <Routes>
-          <Route index element={studies ? <Dashboard studies={studies} /> : !error && engine.status === 'ready' ? <Loading /> : null} />
+          <Route index element={studies ? <Dashboard studies={studies} /> : waiting} />
           <Route path="new" element={<NewStudy />} />
-          <Route path=":studyId/*" element={<StudyRoutes key={current} />} />
+          <Route path=":studyId/*" element={studies ? <StudyRoutes key={current} /> : waiting} />
         </Routes>
       </main>
     </div>

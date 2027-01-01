@@ -1,6 +1,6 @@
 /** Walks the public demo end to end in a real browser. Usage: node scripts/e2e.mjs [url] [screenshot folder] */
 import { createRequire } from 'node:module';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { participate, rng, wrapUp } from './participant.mjs';
 
 const { chromium } = createRequire(new URL('../web/package.json', import.meta.url))('playwright-core');
@@ -12,6 +12,7 @@ const page = await browser.newPage({ viewport: { width: 1360, height: 860 } });
 const problems = [];
 page.on('pageerror', (e) => problems.push('page error: ' + e.message));
 page.on('console', (m) => { if (m.type() === 'error' && !/favicon/.test(m.text())) problems.push('console: ' + m.text().slice(0, 300)); });
+const sampleId = JSON.parse(readFileSync(new URL('../web/public/sample-study.json', import.meta.url), 'utf8')).study.id;
 const t0 = Date.now();
 const step = async (name) => { console.log(`${((Date.now() - t0) / 1000).toFixed(1)}s  ${name}`); if (shots) await page.screenshot({ path: `${shots}/${name.replace(/\W+/g, '-')}.png`, fullPage: false }); };
 const must = (ok, text) => { if (!ok) throw new Error(text); };
@@ -51,6 +52,13 @@ try {
   await page.reload();
   await page.getByRole('link', { name: 'Your walkthrough' }).waitFor({ timeout: 40000 });
   console.log('       workspace survives a reload');
+  const first = await (await browser.newContext()).newPage();
+  first.on('request', (r) => { const h = new URL(r.url()); if (/^(127\.|localhost)/.test(h.hostname) && h.origin !== new URL(url).origin) problems.push('reached for ' + r.url()); });
+  await first.goto(`${url}app/${sampleId}/sessions`);
+  await first.locator('a[href*="/sessions/ses_"]').first().click({ timeout: 60000 });
+  await first.getByRole('button', { name: 'Play' }).waitFor({ timeout: 15000 });
+  await first.waitForTimeout(1500);
+  console.log('       a shared study link opens on a first visit, and its replay loads');
   must(problems.length === 0, 'Browser reported problems');
   console.log('PASS');
 } catch (e) {

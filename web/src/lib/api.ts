@@ -93,5 +93,6 @@ export const ensureSample = () => (sample ??= (async () => {
   const studies = await api<{ kind: string }[]>('GET', '/studies');
   if (studies.some((s) => s.kind === 'sample')) return;
   const r = await fetch(BASE + 'sample-study.json');
-  if (r.ok) await api('POST', '/studies/import?kind=sample', await r.json());
+  // Recordings name the site they were made on; point their fonts at this one.
+  if (r.ok) await api('POST', '/studies/import?kind=sample', JSON.parse((await r.text()).replaceAll('%SITE%/', new URL(BASE, location.href).href)));
 })().catch((e) => { sample = null; throw e; }));

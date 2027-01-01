@@ -77,7 +77,7 @@ const data = await api('GET', `/studies/${study}/export`);
 const ws = await api('GET', `/studies/${study}/workspace`);
 const keep = new Set(data.sessions.filter((s) => !s.experiment_id).map((s) => s.id));
 data.replay_chunks = data.replay_chunks.filter((c) => keep.has(c.session_id));
-const out = (name, d) => writeFileSync(new URL(`../web/public/${name}`, import.meta.url), JSON.stringify(d));
+const out = (name, d) => writeFileSync(new URL(`../web/public/${name}`, import.meta.url), JSON.stringify(d).replaceAll(base.replace(/\/?$/, '/'), '%SITE%/'));
 out('sample-study.json', data);
 
 // A few real excerpts for the landing page.
