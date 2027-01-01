@@ -1,0 +1,1 @@
+export const PAGE_OF: Record<string, string> = { 'Nav.jsx': 'shop', 'Filters.jsx': 'shop', 'ProductInfo.jsx': 'product', 'AddToCart.jsx': 'product', 'CartSummary.jsx': 'cart', 'AccountGate.jsx': 'account', 'CheckoutForm.jsx': 'checkout', 'OrderSummary.jsx': 'checkout' };

@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --color-ink: #17181c;
+  --color-soft: #5f626b;
+  --color-faint: #a3a6ae;
+  --color-line: #e7e8ea;
+  --color-line-strong: #d3d5d9;
+  --color-wash: #f5f5f7;
+  --color-observed: #2563c9; --color-observed-wash: #edf3fd;
+  --color-reported: #b45f06; --color-reported-wash: #fdf3e6;
+  --color-interpreted: #7a4bc2; --color-interpreted-wash: #f4effc;
+  --color-good: #18794e; --color-good-wash: #e9f6ef;
+  --color-bad: #b3261e; --color-bad-wash: #fdeeec;
+}
+@layer base {
+  body { @apply bg-white font-sans text-[15px] leading-relaxed text-ink antialiased; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-observed); outline-offset: 2px; }
+  h1, h2, h3 { text-wrap: balance; }
+}
+@utility input { @apply block w-full rounded-md border border-line-strong bg-white px-3 py-2 text-[15px] placeholder:text-faint; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+.replayer-wrapper { position: relative; transform-origin: 0 0; }
+.replayer-wrapper > iframe { border: 0; pointer-events: none; }

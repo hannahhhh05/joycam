@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.env
+*.db
+*.sqlite
+.pytest_cache/
+web/public/backend.zip
+.DS_Store
+web/dist-server/

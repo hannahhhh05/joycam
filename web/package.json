@@ -1,0 +1,46 @@
+{
+  "name": "joycam-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "backend:bundle": "node ../scripts/bundle-backend.mjs",
+    "dev": "npm run backend:bundle && vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "npm run backend:bundle && tsc --noEmit && vite build && node ../scripts/prerender-routes.mjs",
+    "preview": "vite preview",
+    "e2e": "node ../scripts/e2e.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.3",
+    "@fontsource-variable/hanken-grotesk": "^6.0.2",
+    "@fontsource-variable/jetbrains-mono": "^6.0.3",
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "diff": "^10.0.1",
+    "lucide-react": "^1.98.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "rrweb": "^2.4.2",
+    "sucrase": "^3.35.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.17",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "fflate": "^0.8.4",
+    "playwright-core": "^1.66.1",
+    "tailwindcss": "4.1.17",
+    "typescript": "^7.1.2",
+    "vite": "~7.3.0",
+    "vitest": "^4.0.0"
+  },
+  "overrides": {
+    "rollup": "4.52.5",
+    "esbuild": "0.27.2",
+    "lightningcss": "1.30.2"
+  }
+}
