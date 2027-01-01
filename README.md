@@ -76,7 +76,11 @@ cd web && npm run build && npx vite preview --port 4317
 node scripts/e2e.mjs         # a scripted participant walks the whole public demo in Chrome
 ```
 
-CI runs all of this on every push, with the backend on both SQLite and PostgreSQL, builds and starts the Docker image, and deploys the demo only if everything passes.
+The workflow in [ci.yml](.github/workflows/ci.yml) runs all of this on every push, with the backend on both SQLite and PostgreSQL, and builds and starts the Docker image.
+
+## Publish the demo
+
+`cd web && npm run deploy` builds the browser version and pushes it to the `gh-pages` branch, which GitHub Pages serves. Run the tests first.
 
 ## Limits
 

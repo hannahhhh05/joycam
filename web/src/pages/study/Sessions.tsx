@@ -55,7 +55,7 @@ export function SessionView({ ws, reload }: PageProps) {
       <Head title={`Session ${d.session.id.slice(-6)}`} actions={<Button look="danger" onClick={async () => { if (confirm('Delete this session, its recording and its answers? This cannot be undone.')) { await api('DELETE', `/researcher/sessions/${d.session.id}`); await reload(); go(`/app/${ws.study.id}/sessions`); } }}>Delete session</Button>}>
         <span className="flex flex-wrap items-center gap-2"><Status value={d.session.status} />{d.session.source === 'synthetic' && <Tag tone="warn">Simulated participant</Tag>}<span>{armName(ws, d.session)}, {d.metrics.clicks} clicks{d.session.ease ? `, ease ${d.session.ease} of 7` : ''}</span></span>
       </Head>
-      <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_340px]">
         <Replay d={d} at={at} onTime={setNow} />
         <aside className="min-w-0">
           <div className="mb-3 flex gap-1" role="tablist">{(['friction', 'events'] as const).map((v) => <Button key={v} role="tab" aria-selected={view === v} size="sm" look={view === v ? 'plain' : 'quiet'} onClick={() => setView(v)}>{v === 'friction' ? 'Friction and answers' : 'All events'}</Button>)}</div>

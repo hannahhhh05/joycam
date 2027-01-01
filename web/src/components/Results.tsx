@@ -41,7 +41,7 @@ export default function Results({ e }: { e: Experiment }) {
               <p className="mt-1 text-3xl font-semibold tracking-tight">{format(r.metrics[r.primary].kind, s.value)}</p>
               <p className="text-sm text-soft">{r.metrics[r.primary].label}{s.ci && `, 95% interval ${format(r.metrics[r.primary].kind, s.ci[0])} to ${format(r.metrics[r.primary].kind, s.ci[1])}`}</p>
               <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-line"><i className="block h-full rounded-full bg-ink" style={{ width: `${Math.min(100, (n / r.target) * 100)}%` }} /></div>
-              <p className="mt-1 text-sm text-soft">{n} of {r.target} finished, {e.exposure[a.key].exposed} of {e.exposure[a.key].assigned} reached the changed page</p>
+              <p className="mt-1 text-sm text-soft">{n} of {r.target} sessions recorded, {e.exposure[a.key].exposed} of {e.exposure[a.key].assigned} reached the changed page</p>
             </div>
           );
         })}

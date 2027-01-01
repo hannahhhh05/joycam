@@ -30,6 +30,7 @@ export default function Replay({ d, at, onTime }: { d: Detail; at: number; onTim
       const f = r.iframe;
       const scale = Math.min(box.current!.clientWidth / (f.offsetWidth || 1), 520 / (f.offsetHeight || 1), 1);
       r.wrapper.style.transform = `scale(${scale})`;
+      r.wrapper.style.marginLeft = `${Math.max(0, (box.current!.clientWidth - f.offsetWidth * scale) / 2)}px`;
       box.current!.style.height = `${f.offsetHeight * scale}px`;
     };
     r.on('resize', fit);

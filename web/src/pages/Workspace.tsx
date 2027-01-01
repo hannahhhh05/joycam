@@ -19,8 +19,9 @@ const TABS = [['', 'Overview'], ['sessions', 'Sessions'], ['findings', 'Findings
 function StudyRoutes() {
   const { studyId } = useParams();
   const { data, error, reload } = useWorkspace(studyId);
+  const engine = useEngine();
   if (error) return <div className="space-y-4"><Note tone="bad">{error.status === 404 ? 'This study does not exist in this browser. It may have been created somewhere else or deleted.' : error.message}</Note><Link className="underline" to="/app">All studies</Link></div>;
-  if (!data) return <Loading />;
+  if (!data) return engine.status === 'ready' ? <Loading /> : null;
   const p = { ws: data, reload };
   return (
     <>
@@ -64,12 +65,12 @@ export default function Workspace() {
   if (error?.status === 401) return <Key onDone={load} />;
   return (
     <div className="lg:grid lg:min-h-dvh lg:grid-cols-[220px_minmax(0,1fr)]">
-      <nav aria-label="Workspace" className="flex items-center gap-4 border-b border-line bg-wash px-4 py-3 lg:sticky lg:top-0 lg:h-dvh lg:flex-col lg:items-stretch lg:gap-0 lg:border-b-0 lg:border-r lg:py-5">
+      <nav aria-label="Workspace" className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line bg-wash px-4 py-3 lg:sticky lg:top-0 lg:h-dvh lg:flex-col lg:flex-nowrap lg:items-stretch lg:gap-0 lg:border-b-0 lg:border-r lg:py-5">
         <Link to="/" className="px-2 font-semibold tracking-tight lg:mb-6">JoyCam</Link>
         <NavLink end to="/app" className={({ isActive }) => `rounded-md px-2 py-1.5 text-sm ${isActive ? 'bg-white font-medium shadow-xs' : 'text-soft hover:text-ink'}`}>Studies</NavLink>
         {current && <>
-          <select aria-label="Study" className="my-0 min-w-0 rounded-md border border-line-strong bg-white px-2 py-1.5 text-sm lg:my-4" value={current} onChange={(e) => go(`/app/${e.target.value}`)}>{studies?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
-          <div className="flex gap-0.5 overflow-x-auto lg:flex-col">{TABS.map(([path, label]) => <NavLink key={path} end={path === ''} to={`/app/${current}${path && '/' + path}`} className={({ isActive }) => `whitespace-nowrap rounded-md px-2 py-1.5 text-sm ${isActive ? 'bg-white font-medium shadow-xs' : 'text-soft hover:text-ink'}`}>{label}</NavLink>)}</div>
+          {studies && <select aria-label="Study" className="my-0 min-w-0 flex-1 rounded-md border border-line-strong bg-white px-2 py-1.5 text-sm lg:my-4 lg:flex-none" value={current} onChange={(e) => go(`/app/${e.target.value}`)}>{studies?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>}
+          <div className="flex w-full gap-0.5 overflow-x-auto lg:flex-col">{TABS.map(([path, label]) => <NavLink key={path} end={path === ''} to={`/app/${current}${path && '/' + path}`} className={({ isActive }) => `whitespace-nowrap rounded-md px-2 py-1.5 text-sm ${isActive ? 'bg-white font-medium shadow-xs' : 'text-soft hover:text-ink'}`}>{label}</NavLink>)}</div>
         </>}
         <div className="mt-auto hidden px-2 text-[13px] text-soft lg:block">
           {about && <p>Reasoning: {about.engine === 'rules' ? 'rule-based engine' : about.engine}</p>}

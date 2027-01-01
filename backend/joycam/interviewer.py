@@ -16,7 +16,7 @@ QUESTIONS = {
     "dead_click": "I noticed you clicked on {label}. What did you expect it to do?",
     "undo": "You turned on {label} and then turned it off. What were you trying to do?",
     "scroll_hunt": "You spent some time scrolling the {page}. What were you looking for?",
-    "validation_loop": "The {label} came up a few times. How did you work out what to enter?",
+    "validation_loop": "I noticed {label} needed a few tries. How did you work out what to enter?",
     "abandon": "You stopped at the {page}. What led to that decision?",
 }
 FOLLOW_UPS = {

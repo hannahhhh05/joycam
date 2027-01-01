@@ -111,7 +111,7 @@ async def answer(db, session, q: Interview, action: str, text: str, t: int, engi
             pass
     nxt = None
     if follow:
-        nxt = Interview(session_id=session.id, friction_id=q.friction_id, parent_id=q.id, t=t, page=q.page, component=q.component,
+        nxt = Interview(session_id=session.id, friction_id=q.friction_id, parent_id=q.id, t=max(t, q.t), page=q.page, component=q.component,
                         mode=q.mode, question=follow, basis="Follow-up to the previous answer", engine=used)
         db.add(nxt)
     db.commit()

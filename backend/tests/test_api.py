@@ -178,3 +178,14 @@ def test_server_serves_the_site_to_the_sealed_frame(make_client, tmp_path, monke
     assert c.get("/app/anything").text == "JoyCam"
     assert c.get("/%2e%2e/secret.txt").text == "JoyCam"
     assert c.get("/api/studies/none").status_code == 404
+
+
+def test_follow_up_keeps_the_time_of_its_question(monkeypatch):
+    import asyncio
+    from types import SimpleNamespace as NS
+
+    from joycam import service
+    monkeypatch.setattr(service.interviewer, "follow_up", lambda text, depth: "Why?")
+    q = NS(id="q", friction_id=None, parent_id=None, t=5000, page="cart", component="", mode="post_task", question="?")
+    db = NS(add=lambda o: None, commit=lambda: None)
+    assert asyncio.run(service.answer(db, NS(id="s"), q, "answer", "I could not find it", 0)).t == 5000

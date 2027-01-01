@@ -10,7 +10,8 @@
     "test": "vitest run",
     "build": "npm run backend:bundle && tsc --noEmit && vite build && node ../scripts/prerender-routes.mjs",
     "preview": "vite preview",
-    "e2e": "node ../scripts/e2e.mjs"
+    "e2e": "node ../scripts/e2e.mjs",
+    "deploy": "node ../scripts/deploy-pages.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^6.0.3",

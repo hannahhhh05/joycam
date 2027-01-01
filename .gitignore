@@ -10,3 +10,4 @@ __pycache__/
 web/public/backend.zip
 .DS_Store
 web/dist-server/
+web/dist-pages/
